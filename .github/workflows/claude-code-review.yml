@@ -12,6 +12,9 @@ on:
 
 jobs:
   claude-review:
+    # Dependabot runs get no Actions secrets, and CI already builds and tests its bumps.
+    # For a risky bump, comment `@claude` on the PR instead (claude.yml).
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
